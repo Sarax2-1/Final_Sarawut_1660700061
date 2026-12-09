@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c6e664f78db6cf4ea442f2a32ce0257, type: 3}
+  m_Name: 02_Prairie
+  m_EditorClassIdentifier: Assembly-CSharp::HexData
+  hexName: Prairie
+  type: 2
+  terrainSprites:
+  - {fileID: 21300000, guid: e5eacf66faf3f2a479e6425234079501, type: 3}
+  - {fileID: 21300000, guid: 8ece6cb100d29a94cbf1dc731d6361d2, type: 3}
+  - {fileID: 21300000, guid: 1b884e9b9442fd4459c7cac1873ff6f9, type: 3}
+  - {fileID: 21300000, guid: e5cb2cf5df41afa4bafbeda7695127cc, type: 3}
+  - {fileID: 21300000, guid: e759749ea8f91fe4b988f5bc077587e3, type: 3}
+  forestSprites:
+  - {fileID: -4137580845818483255, guid: f09b9c6f60a55e743835be86f85dcf04, type: 3}
+  resourceYield: 0400000000000000000000000500000003000000040000000000000000000000
+  moveCost: 1

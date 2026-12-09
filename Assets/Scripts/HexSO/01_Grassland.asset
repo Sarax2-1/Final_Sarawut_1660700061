@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c6e664f78db6cf4ea442f2a32ce0257, type: 3}
+  m_Name: 01_Grassland
+  m_EditorClassIdentifier: Assembly-CSharp::HexData
+  hexName: Grassland
+  type: 1
+  terrainSprites:
+  - {fileID: 2837257013642637027, guid: 8ba753ed9ba5d23498e1a7318942b337, type: 3}
+  - {fileID: -6268241297508726992, guid: 5d1d3dac53768bd45bde492a6b53ccd0, type: 3}
+  - {fileID: -3334064962437865907, guid: 36cd22133de55074db2e048d59a12136, type: 3}
+  - {fileID: 4451806321468291538, guid: e7b6416ab3dbe5f4fb585fd7f22e4186, type: 3}
+  forestSprites:
+  - {fileID: 21300000, guid: 9b8e9df5ef6a07d48a613c76c41850ae, type: 3}
+  - {fileID: 21300000, guid: 2f442c6de15f2b94a8da7cf9a57d26ae, type: 3}
+  - {fileID: 21300000, guid: b76e36b9e9c51fc449480118ac30e6c2, type: 3}
+  - {fileID: 21300000, guid: fdb729cbc5cf36049b0db645e8dc042e, type: 3}
+  resourceYield: 0300000000000000050000000000000005000000050000000000000000000000
+  moveCost: 1

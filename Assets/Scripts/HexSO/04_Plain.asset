@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c6e664f78db6cf4ea442f2a32ce0257, type: 3}
+  m_Name: 04_Plain
+  m_EditorClassIdentifier: Assembly-CSharp::HexData
+  hexName: Plain
+  type: 4
+  terrainSprites:
+  - {fileID: 21300000, guid: a553f403faba31c4ab46c766913d0d0c, type: 3}
+  - {fileID: 21300000, guid: c1eded6da1acf5a4a9d15bcfd20628dd, type: 3}
+  - {fileID: 21300000, guid: 637ca91fef3942649a3c47c2445e05b1, type: 3}
+  - {fileID: 21300000, guid: c24f43c9485d9ba4296f34e3f169b4d2, type: 3}
+  - {fileID: 21300000, guid: 75eaf562ae82afc4889959767e4e4fa7, type: 3}
+  forestSprites:
+  - {fileID: 6817856732140400992, guid: aaa2858b731d36b45844d0d2a6444699, type: 3}
+  resourceYield: 0500000003000000030000000300000004000000040000000000000000000000
+  moveCost: 1

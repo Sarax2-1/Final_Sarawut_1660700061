@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c6e664f78db6cf4ea442f2a32ce0257, type: 3}
+  m_Name: 06_Desert
+  m_EditorClassIdentifier: Assembly-CSharp::HexData
+  hexName: Desert
+  type: 6
+  terrainSprites:
+  - {fileID: 21300000, guid: d6706017947a162488aecff8fd810df7, type: 3}
+  - {fileID: 21300000, guid: 3a4f8f3eac1905d4cb6cee3861d990b5, type: 3}
+  - {fileID: 21300000, guid: f7a915bef5e742f4d990115325c71012, type: 3}
+  - {fileID: 21300000, guid: 805770699f6fe7146aa5e77c5e1c1767, type: 3}
+  - {fileID: 21300000, guid: 3536471bf9594574798fe9bc413c38b3, type: 3}
+  forestSprites:
+  - {fileID: 5730582293445449014, guid: 85e4568c6b1431346aa07f8a539b08a7, type: 3}
+  resourceYield: 0100000001000000000000000100000000000000010000000200000000000000
+  moveCost: 1
