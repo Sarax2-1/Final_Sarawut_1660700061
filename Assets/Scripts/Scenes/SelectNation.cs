@@ -43,6 +43,11 @@ public class SelectNation : MonoBehaviour
             leaderImage.sprite = leaderSprites[index];
     }
 
+    public void BackToMainMenu()
+    {
+        SceneManager.LoadScene("MainMenu");
+    }
+
     public void StartGame()
     {
         SceneManager.LoadScene(nextScene);

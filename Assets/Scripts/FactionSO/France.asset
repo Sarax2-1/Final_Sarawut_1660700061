@@ -15,7 +15,8 @@ MonoBehaviour:
   nation: 1
   isEuropean: 1
   flagIcon: {fileID: 21300000, guid: ca50055e0f42e724c850b57b40341526, type: 3}
-  shieldIcon: {fileID: 21300000, guid: 72223a6d43aaad1429a74b09ff528ade, type: 3}
-  unitIcon: {fileID: 21300000, guid: 89a8c49b92aa2414f9a8183fc7f40170, type: 3}
+  shieldIcon: {fileID: 21300000, guid: 3006c50da4ee86c41892e181c3ed8935, type: 3}
+  unitIcon: {fileID: 21300000, guid: 39bd227bc0a5bc44b8012411b78350b6, type: 3}
   townIcon: {fileID: 21300000, guid: 3aec28d904429dc489e7ebf8b4d64854, type: 3}
+  leaderSprite: {fileID: 1092186444942841439, guid: f6bbe72fa0b1b54409c2bc6ed598dc52, type: 3}
   isTropicalNatives: 0

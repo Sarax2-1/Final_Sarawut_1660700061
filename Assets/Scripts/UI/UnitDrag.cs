@@ -92,6 +92,14 @@ public class UnitDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
 
     public void QuitOldTerrainSlot()
     {
+        // leave a building too, if this colonist was working in one
+        Town town = GameManager.instance != null ? GameManager.instance.CurTown : null;
+        if (town != null && landUnit != null)
+        {
+            town.RemoveBuildingWorker(landUnit);
+            BuildingSlot.RefreshAll();
+        }
+
         if (terrainSlot != null)
         {
             terrainSlot.Hex.Labor = null;

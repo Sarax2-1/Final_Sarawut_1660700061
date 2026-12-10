@@ -1,4 +1,6 @@
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class DialogManager : MonoBehaviour
 {
@@ -250,6 +252,70 @@ public class DialogManager : MonoBehaviour
     public void ToggleMakeLandfallEvent(bool flag)
     {
         eventPanels[1].SetActive(flag);
+    }
+
+    // ---- Added: splash screens for the first colony and the first sale in Europe ----
+    private bool firstColonyShown = false;
+    private bool firstSaleShown = false;
+
+    public void ShowFirstColonyEvent()
+    {
+        if (firstColonyShown)
+            return;
+        firstColonyShown = true;
+
+        ShowStoryEvent("Sarawut/Story/Story_06_Colony",
+            "Our first colony in the New World has been founded! May it grow and prosper.",
+            "Huzzah!");
+    }
+
+    public void ShowFirstSaleEvent(int income)
+    {
+        if (firstSaleShown)
+            return;
+        firstSaleShown = true;
+
+        ShowStoryEvent("Sarawut/Story/Story_01_Treasure",
+            $"Our first cargo from the New World has been sold in Europe for <color=#8B4513>{income} gold</color>! The King is pleased.",
+            "Splendid!");
+    }
+
+    // Builds a full-screen event panel by copying the "New Land" panel and swapping its picture and text.
+    private void ShowStoryEvent(string spritePath, string message, string buttonText)
+    {
+        if (eventPanels == null || eventPanels.Length == 0 || eventPanels[0] == null)
+            return;
+
+        GameObject template = eventPanels[0];
+        GameObject panel = Instantiate(template, template.transform.parent);
+        panel.name = "StoryEvent_" + System.IO.Path.GetFileName(spritePath);
+        panel.transform.SetAsLastSibling();
+
+        Sprite sprite = Resources.Load<Sprite>(spritePath);
+        Image image = panel.GetComponent<Image>();
+        if (image != null && sprite != null)
+            image.sprite = sprite;
+
+        Transform textObj = panel.transform.Find("Text (TMP)");
+        if (textObj != null)
+            textObj.GetComponent<TMP_Text>().text = message;
+
+        Transform buttonObj = panel.transform.Find("Button");
+        if (buttonObj != null)
+        {
+            TMP_Text label = buttonObj.GetComponentInChildren<TMP_Text>();
+            if (label != null)
+                label.text = buttonText;
+
+            Button button = buttonObj.GetComponent<Button>();
+            if (button != null)
+            {
+                // the copied button still closes the New Land panel (harmless); also close this copy
+                button.onClick.AddListener(() => Destroy(panel));
+            }
+        }
+
+        panel.SetActive(true);
     }
     #endregion
 }

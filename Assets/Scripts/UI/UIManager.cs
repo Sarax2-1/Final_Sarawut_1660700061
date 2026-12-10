@@ -252,6 +252,27 @@ public class UIManager : MonoBehaviour
         }
     }
 
+    public void SetupUnitDragWorkingInBuildings()
+    {
+        Town town = GameManager.instance.CurTown;
+        Transform buildingPanel = townPanel.transform.Find("ContentPanel/BuildingPanel");
+        List<BuildingSlot> slots = BuildingSlot.Setup(buildingPanel, moneyText != null ? moneyText.font : null);
+
+        foreach (BuildingSlot slot in slots)
+        {
+            foreach (LandUnit unit in town.GetBuildingWorkers(slot.Index))
+            {
+                GameObject unitObj = Instantiate(unitDragPrefab, slot.LaborParent);
+                allUnitDrags.Add(unitObj);
+
+                UnitDrag unitDrag = unitObj.GetComponent<UnitDrag>();
+                unitDrag.UnitInit(unit);
+                unitDrag.IconParent = slot.LaborParent;
+            }
+        }
+        BuildingSlot.RefreshAll();
+    }
+
     public void ToggleTownPanel(bool show)
     {
         if (show == false)
@@ -279,6 +300,7 @@ public class UIManager : MonoBehaviour
 
         //Working Workers
         SetupUnitDragWorkingInTerrain();
+        SetupUnitDragWorkingInBuildings();
         SetupYieldInTerrain();
 
         //Town Info
@@ -291,6 +313,7 @@ public class UIManager : MonoBehaviour
 
         //Text
         UpdateMoneyText();
+        TownPanelLabels.Refresh(townPanel, moneyText.font, GameManager.instance.CurTown, GameManager.instance.Year);
     }
 
     private void SetupYieldInTerrain()

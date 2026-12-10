@@ -68,10 +68,13 @@ public class StockSlot : MonoBehaviour, IDropHandler
         {
             uiMgr.UpdateCargoSlots(cargoDrag.Ship, uiMgr.CargoSlotsEurope);
             //Sell to market
-            gameMgr.PlayerFaction.Money +=
-                cargoDrag.Cargo.Quantity * EUMgr.EuropeStocks[productId].BidPrice;
+            int income = cargoDrag.Cargo.Quantity * EUMgr.EuropeStocks[productId].BidPrice;
+            gameMgr.PlayerFaction.Money += income;
 
             uiMgr.UpdateMoneyEuropeText();
+
+            if (income > 0)
+                DialogManager.instance.ShowFirstSaleEvent(income);
 
             EUMgr.UpdateEuropePrice(productId);
 

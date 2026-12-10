@@ -492,6 +492,7 @@ public class GameManager : MonoBehaviour
         Town town = obj.GetComponent<Town>();
 
         town.TownInit(this, faction);
+        town.TownName = MakeTownName(faction);
         town.CurHex = curHex;
         town.CurPos = town.CurHex.Pos;
         faction.Towns.Add(town);
@@ -500,6 +501,20 @@ public class GameManager : MonoBehaviour
         curHex.Town = town;
 
         curTown = town;
+    }
+
+    private static readonly string[] colonyNames =
+    {
+        "Jamestown", "Plymouth", "Roanoke", "Providence", "Charlestown", "New Haven",
+        "Port Royal", "Savannah", "Fort Hope", "Bayview", "Greenfield", "Riverton"
+    };
+
+    private string MakeTownName(Faction faction)
+    {
+        int n = faction.Towns.Count; // towns this faction already has
+        if (faction.IsEuropean)
+            return n < colonyNames.Length ? colonyNames[n] : $"New {faction.Nation} {n + 1}";
+        return $"{faction.Nation} Village {n + 1}";
     }
 
     private void GenerateAllNativeTowns()
@@ -573,6 +588,9 @@ public class GameManager : MonoBehaviour
             GenerateTown(faction, unit.CurHex);
             unit.UnitStatus = UnitStatus.None;
             unit.ChangeStatusIcon();
+
+            if (faction == playerFaction && faction.Towns.Count == 1)
+                DialogManager.instance.ShowFirstColonyEvent();
         }
     }
 

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -31,6 +32,10 @@ public class Town : MonoBehaviour, IPointerClickHandler
     [Header("Flag")]
     [SerializeField]
     protected SpriteRenderer flagSprite;
+
+    [SerializeField]
+    private string townName;
+    public string TownName { get { return townName; } set { townName = value; } }
 
     [SerializeField]
     private int[] warehouse = new int[16];
@@ -77,7 +82,84 @@ public class Town : MonoBehaviour, IPointerClickHandler
         {
             warehouse[i] += totalYieldThisTurn[i];
         }
+
+        ProcessInBuildings();
     }
+
+    #region Building workers (processing)
+    [Header("Building Workers")]
+    [SerializeField]
+    private List<LandUnit> buildingWorkers = new List<LandUnit>();
+
+    [SerializeField]
+    private List<int> buildingOfWorker = new List<int>();
+
+    [SerializeField]
+    private int[] processedLastTurn = new int[16];
+    public int[] ProcessedLastTurn { get { return processedLastTurn; } }
+
+    public List<LandUnit> GetBuildingWorkers(int building)
+    {
+        List<LandUnit> list = new List<LandUnit>();
+        for (int i = 0; i < buildingWorkers.Count; i++)
+        {
+            if (buildingOfWorker[i] == building && buildingWorkers[i] != null)
+                list.Add(buildingWorkers[i]);
+        }
+        return list;
+    }
+
+    public bool HasBuildingWorker(LandUnit unit, int building)
+    {
+        int i = buildingWorkers.IndexOf(unit);
+        return i >= 0 && buildingOfWorker[i] == building;
+    }
+
+    public bool AddBuildingWorker(LandUnit unit, int building)
+    {
+        RemoveBuildingWorker(unit);
+        if (GetBuildingWorkers(building).Count >= BuildingProduction.MaxWorkers)
+            return false;
+
+        buildingWorkers.Add(unit);
+        buildingOfWorker.Add(building);
+        return true;
+    }
+
+    public void RemoveBuildingWorker(LandUnit unit)
+    {
+        int i = buildingWorkers.IndexOf(unit);
+        if (i < 0)
+            return;
+        buildingWorkers.RemoveAt(i);
+        buildingOfWorker.RemoveAt(i);
+    }
+
+    // How much the building would make with the stock in the warehouse right now
+    public int PlannedOutput(BuildingRecipe recipe, int stockAvailable)
+    {
+        int capacity = 0;
+        foreach (LandUnit unit in GetBuildingWorkers(recipe.building))
+            capacity += BuildingProduction.WorkerRate(unit, recipe);
+        return Mathf.Min(capacity, stockAvailable);
+    }
+
+    // Raw goods in the warehouse are turned into finished goods by the workers in each building
+    public void ProcessInBuildings()
+    {
+        processedLastTurn = new int[16];
+        foreach (BuildingRecipe recipe in BuildingProduction.Recipes)
+        {
+            int made = PlannedOutput(recipe, warehouse[recipe.input]);
+            if (made <= 0)
+                continue;
+
+            warehouse[recipe.input] -= made;
+            warehouse[recipe.output] += made;
+            processedLastTurn[recipe.output] += made;
+        }
+    }
+    #endregion
 
     public void OnPointerClick(PointerEventData eventData)
     {
