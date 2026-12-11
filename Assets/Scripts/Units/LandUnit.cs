@@ -219,6 +219,10 @@ public class LandUnit : Unit
         ship.Passengers.Add(this);
         transportShip = ship;
         gameObject.transform.parent = ship.PassengerParent.transform;
+        // Sit on the ship (units bought in Europe were parked at the map corner)
+        gameObject.transform.position = ship.transform.position;
+        CurHex = ship.CurHex;
+        CurPos = ship.CurPos;
         unitStatus = UnitStatus.OnBoard;
     }
 

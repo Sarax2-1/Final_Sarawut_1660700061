@@ -34123,20 +34123,20 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f74c7a7c9bed7d74db0ba2de57160977, type: 2}
   - {fileID: 11400000, guid: 5e5888ebd0846cd4f9c4e795ffb1d6d5, type: 2}
   - {fileID: 11400000, guid: eca9540f40838db4eacd0db7e44a5b44, type: 2}
-  - {fileID: 11400000, guid: ff9269e9073f2204b94ba6d49cb8a62b, type: 2}
-  - {fileID: 11400000, guid: 79cdea7858aa35b46b9d19b98baf5661, type: 2}
-  - {fileID: 11400000, guid: 77418c44fe9b6594a95a8c2c7e60f379, type: 2}
-  - {fileID: 11400000, guid: c53adb60886681f458ff9cf224465111, type: 2}
-  - {fileID: 11400000, guid: 76b6e9dc13fafb046a084222f17d16ac, type: 2}
-  - {fileID: 11400000, guid: e341c7e4396508e4186a4a0ca908bdd3, type: 2}
-  - {fileID: 11400000, guid: 859cb1972fb8c5d43ab0d7ef7dbfd52c, type: 2}
+  - {fileID: 11400000, guid: 85d59d1e09eef6740b5c3751840aea3c, type: 2}
+  - {fileID: 11400000, guid: 449cf754efc8cba4ab6809feef00f530, type: 2}
+  - {fileID: 11400000, guid: 4e92134edfc13fa4c915160bdc4b9f20, type: 2}
+  - {fileID: 11400000, guid: 04940955a9098c345a860ffd71ccb105, type: 2}
+  - {fileID: 11400000, guid: ad4a2dc51bfc3eb4a8d21aac6d6facdb, type: 2}
+  - {fileID: 11400000, guid: 42cb0182d5ec6934bb95c253633a90fe, type: 2}
+  - {fileID: 11400000, guid: bf92febec2045e54d8b7f3dfba9786ee, type: 2}
   navalUnitData:
   - {fileID: 11400000, guid: c2b629827c9821d4185b71e921d8e2b9, type: 2}
   - {fileID: 11400000, guid: 7a2216c04fddf454f9d2e84a0c848308, type: 2}
   - {fileID: 11400000, guid: 12521c0973ff66c46b5feb251451ccc5, type: 2}
   - {fileID: 11400000, guid: d33ad03cb25bbfc41815479d1e651750, type: 2}
-  - {fileID: 11400000, guid: e94ef5d811207da4dafa52fa196c6901, type: 2}
-  - {fileID: 11400000, guid: ab0e82faa87ec8f478c86d644eb49b8a, type: 2}
+  - {fileID: 11400000, guid: 2a29e3a142608fc4faa94ccda499bf72, type: 2}
+  - {fileID: 11400000, guid: d8c79b080e121b14c93c0599484bc26f, type: 2}
   playerTurn: 1
   gameTurn: 1
   nativeTownNum: 0
@@ -34788,7 +34788,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1922209934}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1472359758}
+        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_MethodName: RecruitImmigrant
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1922209934
 MonoBehaviour:
   m_ObjectHideFlags: 0

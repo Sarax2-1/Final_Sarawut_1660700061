@@ -121,6 +121,8 @@ public class UIManager : MonoBehaviour
     private bool inEurope;
     public bool InEurope { get { return inEurope; } }
 
+    public bool IsTownPanelOpen { get { return townPanel != null && townPanel.activeSelf; } }
+
     [SerializeField]
     private GameObject shipDragPrefab; //ship icon drag
     public GameObject ShipDragPrefab { get { return shipDragPrefab; } }
@@ -858,16 +860,21 @@ public class UIManager : MonoBehaviour
             return;
 
         LandUnit landUnit = GameManager.instance.GenerateHiddenLandUnit(i);
-        EuropeManager.instance.LandUnitsInEurope.Add(landUnit);
 
-        //Hide unit's game object in map01
-        landUnit.gameObject.SetActive(false);
+        // Has a colony: the unit appears there. No colony yet: it waits on the Europe docks
+        if (!GameManager.instance.PlaceBoughtUnitInTown(landUnit))
+        {
+            EuropeManager.instance.LandUnitsInEurope.Add(landUnit);
 
-        GameObject unitObj = Instantiate(unitDragPrefab, europePortUnitParent.transform);
-        waitingLandUnitsInEuropeIcons.Add(unitObj);
+            //Hide unit's game object in map01
+            landUnit.gameObject.SetActive(false);
 
-        UnitDrag unitDrag = unitObj.GetComponent<UnitDrag>();
-        unitDrag.UnitInit(landUnit);
+            GameObject unitObj = Instantiate(unitDragPrefab, europePortUnitParent.transform);
+            waitingLandUnitsInEuropeIcons.Add(unitObj);
+
+            UnitDrag unitDrag = unitObj.GetComponent<UnitDrag>();
+            unitDrag.UnitInit(landUnit);
+        }
 
         GameManager.instance.PayUnitPrice(i);
         UpdateMoneyEuropeText();
@@ -892,6 +899,40 @@ public class UIManager : MonoBehaviour
                 }
             }
         }
+    }
+
+    // Recruit button in Europe: pay the current fee and get a random immigrant on the docks.
+    // Mostly Free Colonists, sometimes a specialist. Each recruit raises the fee.
+    private int recruitPrice = 500;
+    private const int RecruitPriceStep = 100;
+    private static readonly int[] recruitSpecialists = { 5, 6, 7, 8, 9, 10, 11 }; // Scouts .. Blacksmith in landUnitData
+
+    public void RecruitImmigrant()
+    {
+        Faction player = GameManager.instance.PlayerFaction;
+        if (player.Money < recruitPrice)
+        {
+            Debug.Log($"Recruit needs {recruitPrice}, have {player.Money}");
+            return;
+        }
+
+        int unitId = Random.value < 0.6f ? 0 : recruitSpecialists[Random.Range(0, recruitSpecialists.Length)];
+
+        player.Money -= recruitPrice;
+        recruitPrice += RecruitPriceStep;
+
+        LandUnit recruit = GameManager.instance.GenerateHiddenLandUnit(unitId);
+        if (!GameManager.instance.PlaceBoughtUnitInTown(recruit))
+        {
+            // No colony yet: wait on the Europe docks
+            EuropeManager.instance.LandUnitsInEurope.Add(recruit);
+            recruit.gameObject.SetActive(false);
+
+            GameObject unitObj = Instantiate(unitDragPrefab, europePortUnitParent.transform);
+            waitingLandUnitsInEuropeIcons.Add(unitObj);
+            unitObj.GetComponent<UnitDrag>().UnitInit(recruit);
+        }
+        UpdateMoneyEuropeText();
     }
 
     public void CreateRandomImmigrantsUnitDragInEuropePort(int i) //Create random immigrants to new world

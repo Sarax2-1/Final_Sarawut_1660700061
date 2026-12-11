@@ -97,20 +97,38 @@ public class TerrainSlot : MonoBehaviour, IDropHandler
         {
             hex = hexData;
             terrainImage.sprite = hex.TerrainSprite.sprite;
+            FitHeightToSprite(terrainImage);
             SetupNormalYield();
 
             if (hex.HasForest)
             {
                 forestImage.sprite = hex.ForestSprite.sprite;
+                FitHeightToSprite(forestImage);
                 forestImage.gameObject.SetActive(true);
             }
 
             if (hex.HasTown)
             {
                 townImage.sprite = hex.Town.TownSprite.sprite;
+                FitHeightToSprite(townImage);
                 townImage.gameObject.SetActive(true);
             }
         }
+    }
+
+    // Hex art comes either cropped to the hex (256x~260) or as the full 256x384 canvas.
+    // Keep the width that matches the slot spacing and give the image the sprite's own proportions,
+    // so neither kind gets stretched (images are bottom-pivoted in the prefab).
+    private static void FitHeightToSprite(Image img)
+    {
+        if (img == null || img.sprite == null)
+            return;
+
+        RectTransform rt = img.rectTransform;
+        Rect r = img.sprite.rect;
+        if (r.width <= 0f)
+            return;
+        rt.sizeDelta = new Vector2(rt.sizeDelta.x, rt.sizeDelta.x * r.height / r.width);
     }
 
     public GameObject GenerateYieldIcon(int i)

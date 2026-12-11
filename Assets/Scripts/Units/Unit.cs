@@ -125,15 +125,8 @@ public class Unit : MonoBehaviour, IPointerClickHandler
         {
             MoveToHex();
         }
-
-        if (Keyboard.current.enterKey.wasPressedThisFrame)
-        {
-            if (this == gameMgr.CurUnit && curHex.HasTown)
-            {
-                if (curHex.Town != null)
-                    gameMgr.SetupCurrentTown(curHex.Town);
-            }
-        }
+        // Enter (open town) is handled in GameManager.Update, so it still works
+        // when the selected unit is hidden (e.g. working in the town).
     }
 
     public void OnPointerClick(PointerEventData eventData)
@@ -149,6 +142,8 @@ public class Unit : MonoBehaviour, IPointerClickHandler
 
         if (eventData.button == PointerEventData.InputButton.Right)
         {
+            if (gameMgr.CurUnit == null || gameMgr.CurUnit.CurHex == null || !gameMgr.PlayerTurn)
+                return;
             if (gameMgr.CheckIfHexIsAdjacent(gameMgr.CurUnit.CurHex, curHex))
             {
                 if (faction == gameMgr.PlayerFaction)//same side unit

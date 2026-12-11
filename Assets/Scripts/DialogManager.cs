@@ -310,7 +310,8 @@ public class DialogManager : MonoBehaviour
             Button button = buttonObj.GetComponent<Button>();
             if (button != null)
             {
-                // the copied button still closes the New Land panel (harmless); also close this copy
+                // Drop the copied New Land actions (they would show the Scout dialog again); just close this popup
+                button.onClick = new Button.ButtonClickedEvent();
                 button.onClick.AddListener(() => Destroy(panel));
             }
         }

@@ -159,14 +159,41 @@ public class GameManager : MonoBehaviour
         if (Keyboard.current.iKey.wasPressedThisFrame)
             ToggleHexText();
 
-        if (Keyboard.current.tabKey.wasPressedThisFrame)
+        bool townOpen = UIManager.instance.IsTownPanelOpen;
+
+        if (Keyboard.current.tabKey.wasPressedThisFrame && !townOpen)
             SelectNextPlayerUnit();
 
         if (Keyboard.current.backspaceKey.wasPressedThisFrame)
             Endturn();
 
-        if (Keyboard.current.eKey.wasPressedThisFrame)
+        // Europe on top of an open town mixes up which unit icons get cleaned up when closing
+        if (Keyboard.current.eKey.wasPressedThisFrame && !townOpen)
             EuropePanel();
+
+        if (Keyboard.current.enterKey.wasPressedThisFrame || Keyboard.current.numpadEnterKey.wasPressedThisFrame)
+            OpenTownWithEnter();
+    }
+
+    // Enter opens the player's town the selected unit stands in; if no unit is in a town,
+    // it reopens the last town the player looked at.
+    private void OpenTownWithEnter()
+    {
+        if (UIManager.instance.IsTownPanelOpen || UIManager.instance.InEurope)
+            return;
+
+        Town town = null;
+        if (curUnit != null && curUnit.CurHex != null && curUnit.CurHex.HasTown)
+            town = curUnit.CurHex.Town;
+
+        if (town == null || town.Faction != playerFaction)
+            town = (curTown != null && curTown.Faction == playerFaction) ? curTown : null;
+
+        if (town == null && playerFaction.Towns.Count > 0)
+            town = playerFaction.Towns[0];
+
+        if (town != null)
+            SetupCurrentTown(town);
     }
 
     private void GenerateAllHexes()
@@ -477,13 +504,30 @@ public class GameManager : MonoBehaviour
 
     private void SelectNextPlayerUnit()
     {
-        int i = FindIndexOfCurUnit();
-        i++;
+        int count = playerFaction.Units.Count;
+        if (count == 0)
+            return;
 
-        if (i >= playerFaction.Units.Count)
-            i = 0;
+        // Skip units working in town or hidden; units on a ship stay selectable so they can be landed
+        int start = FindIndexOfCurUnit();
+        for (int step = 1; step <= count; step++)
+        {
+            Unit next = playerFaction.Units[(start + step + count) % count];
+            if (next == null)
+                continue;
+            if (next.UnitStatus == UnitStatus.WorkInField || next.UnitStatus == UnitStatus.Hidden)
+                continue;
+            // Still in Europe, or on a ship that is in Europe / at sea between the worlds
+            if (EuropeManager.instance.LandUnitsInEurope.Contains(next as LandUnit))
+                continue;
+            if (!next.gameObject.activeSelf && next.UnitType == UnitType.Naval)
+                continue;
+            if (next.UnitStatus == UnitStatus.OnBoard && next is LandUnit lu && (lu.TransportShip == null || !lu.TransportShip.gameObject.activeSelf))
+                continue;
 
-        SelectPlayerUnit(playerFaction.Units[i]);
+            SelectPlayerUnit(next);
+            return;
+        }
     }
 
     public void GenerateTown(Faction faction, Hex curHex)
@@ -663,6 +707,10 @@ public class GameManager : MonoBehaviour
 
     public void SetupCurrentTown(Town town)//setup town panel
     {
+        // Opening again while it is already open would add the workers and food a second time
+        if (town == null || UIManager.instance.IsTownPanelOpen)
+            return;
+
         curTown = town;
         Hex[] aroundHexes = HexCalculator.GetHexAroundToArray(allHexes, curTown.CurHex);
 
@@ -762,6 +810,17 @@ public class GameManager : MonoBehaviour
         ship.SetupPosition(hex);
         ship.gameObject.SetActive(true);
         ship.gameObject.transform.position = ship.CurPos;
+
+        // Passengers boarded in Europe: put them on the ship's new hex so they can land next to it
+        foreach (LandUnit passenger in ship.Passengers)
+        {
+            passenger.CurHex = hex;
+            passenger.CurPos = hex.Pos;
+            passenger.transform.position = hex.Pos;
+            passenger.UnitStatus = UnitStatus.OnBoard;
+            passenger.TransportShip = ship;
+            passenger.gameObject.SetActive(false);
+        }
 
         ClearDarkFogAroundUnit(ship);
         SelectPlayerUnit(ship);
@@ -972,6 +1031,32 @@ public class GameManager : MonoBehaviour
         unit.UnitStatus = UnitStatus.Hidden;
 
         return unit;
+    }
+
+    // Units bought in Europe go straight to the player's colony (the town last opened, else the first one).
+    // Returns false when the player has no town yet, so the caller keeps the unit on the Europe docks.
+    public bool PlaceBoughtUnitInTown(LandUnit unit)
+    {
+        Town town = (curTown != null && curTown.Faction == playerFaction) ? curTown : null;
+        if (town == null && playerFaction.Towns.Count > 0)
+            town = playerFaction.Towns[0];
+        if (town == null || town.CurHex == null)
+            return false;
+
+        Hex hex = town.CurHex;
+        unit.SetupPosition(hex);
+        unit.transform.SetParent(playerFaction.UnitParent, true);
+        unit.transform.position = hex.transform.position;
+        if (!hex.UnitsInHex.Contains(unit))
+            hex.UnitsInHex.Add(unit);
+
+        unit.UnitStatus = UnitStatus.None;
+        unit.TransportShip = null;
+        unit.gameObject.SetActive(true);
+        unit.ShowHideSprite(true);
+        unit.ChangeStatusIcon();
+        HideOtherLandUnits(unit);
+        return true;
     }
 
     public void PayUnitPrice(int i)
